@@ -1,14 +1,14 @@
 {#- BOOK — consultation request. Shows a form when site.json has consultFormEndpoint, otherwise call/visit buttons.
     title, text, id.
     The form POSTs to the endpoint (FormSubmit.co, Formspree, Basin, Getform…) and asks it to redirect to /thanks/.
-    Hidden fields: _next/_redirect (thank-you URL; rewritten to the current origin by track.js so Render previews work),
+    Hidden fields: _next/_redirect (thank-you URL; set to the current origin by the inline script below so previews and any non-production host work; the static value is only the no-JS fallback),
     _honey/_gotcha (spam traps), utm_*/gclid/fbclid (added by track.js when the visit has them). -#}
 <section class="section bg-{{ block.bg or 'plain' }}" id="{{ block.id or 'book' }}">
   <div class="container narrow">
     <h2>{{ block.title or "Book it." }}</h2>
     {% if block.text %}<div class="text-lg">{{ block.text | md | safe }}</div>{% endif %}
     {%- if site.consultFormEndpoint %}
-    {%- set thanksUrl = "/thanks/" | absoluteUrl(site.url) %}
+    {%- set thanksUrl = "/thanks/" | absoluteUrl(build.siteUrl) %}
     <form class="form consult-form" id="consult-form" action="{{ site.consultFormEndpoint }}" method="POST" data-thanks-path="/thanks/">
       <p class="form-note" id="consult-form-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required. Prefer to talk? Call <a href="tel:{{ site.phoneE164 }}">{{ site.phone }}</a>.</p>
 
@@ -67,6 +67,18 @@
 
       <button class="btn btn-primary" type="submit">Request a consultation</button>
     </form>
+    <script>
+      (function () {
+        var form = document.getElementById("consult-form");
+        if (!form) return;
+        function setRedirect() {
+          var url = location.origin + (form.dataset.thanksPath || "/thanks/");
+          ["_next", "_redirect"].forEach(function (n) { if (form.elements[n]) form.elements[n].value = url; });
+        }
+        setRedirect();
+        form.addEventListener("submit", setRedirect, true);
+      })();
+    </script>
     {%- else %}
     <div class="cta-row">
       <a class="btn btn-primary" href="tel:{{ site.phoneE164 }}">Call {{ site.phone }}</a>

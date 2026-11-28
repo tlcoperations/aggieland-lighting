@@ -56,18 +56,13 @@
     if (action) send(action, el.textContent);
   }, true);
 
-  // Consultation form (when a form endpoint is set): pass the ad source along, point the redirect
-  // at this site's /thanks/ page, block bots that fill the honeypot, and note the GA4 submit.
+  // Consultation form (when a form endpoint is set): pass the ad source along, block bots that fill the honeypot, and note the GA4 submit.
   document.querySelectorAll("form.form").forEach(function (form) {
     for (var k in source) {
       var i = document.createElement("input");
       i.type = "hidden"; i.name = k; i.value = source[k];
       form.appendChild(i);
     }
-    var thanks = location.origin + (form.getAttribute("data-thanks-path") || "/thanks/");
-    ["_next", "_redirect"].forEach(function (n) {
-      var f = form.elements[n]; if (f) f.value = thanks;
-    });
     // Fixture links (/lighting-consultation/?product=...&product_id=...&source=...#book): prefill and pass along.
     var pf = form.elements.product;
     if (pf && params.get("product")) {
