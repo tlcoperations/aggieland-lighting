@@ -154,7 +154,7 @@ Set `consultFormEndpoint` in `site.json` to a form backend URL and the "Book it"
 
 Current shortlist (all espresso brown with warm sand backgrounds): `espresso-brass`, `espresso-sage`, `espresso-rose`, `espresso-camel`, `espresso-slate`, plus the original `clay` (terracotta). Earlier options (`showroom`, `maroon`, `sage`, `navy`, `gallery`) are still in the stylesheet.
 
-- **The palette is locked** to `theme` (currently `sage`, dark green and gold) and the picker is off (`"showThemePicker": false`). To preview palettes again, set it to `true`: a switcher appears at the bottom-right and `?theme=sage` works on any URL.
+- **The palette is locked** to `theme` (currently `espresso-sage`: espresso brown, sage green and cream) and the picker is off (`"showThemePicker": false`). To preview palettes again, set it to `true`: a switcher appears at the bottom-right and `?theme=sage` works on any URL.
 - **To pick one**, set `"theme"` in `src/_data/site.json`. The switcher shows the palettes listed in `pickerThemes`.
 - To tweak a palette, edit its variables at the top of `src/css/style.css`.
 

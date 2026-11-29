@@ -59,7 +59,7 @@
 }
 [data-theme="espresso-sage"] {
   --brand: #3b2a22; --on-brand: #f8efe6;
-  --accent: #8f9d7e; --on-accent: #1f2419; --accent-text: #56653f;
+  --accent: #8f9d7e; --on-accent: #1f2419; --accent-text: #56653f; --accent-on-dark: #b5c2a3;
   --text: #2b201b; --text-soft: #5a4a42;
   --bg-hero: #f3eee6; --bg-wash: #faf8f3; --bg-tint: #e6e4d6; --line: #dcd5c4;
   --footer: #241812; --on-footer: #e2d8c8;
@@ -256,7 +256,7 @@ p { margin: 0 0 1em; }
 .room { position: relative; display: block; border-radius: var(--radius); overflow: hidden; color: #fff; text-decoration: none; }
 .room .ph { border-radius: 0; transition: transform .4s; }
 .room:hover .ph { transform: scale(1.04); }
-.room span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(20, 28, 23, .8)); font-size: .9rem; }
+.room span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(15, 12, 10, .8)); font-size: .9rem; }
 .room strong { display: block; font-family: var(--serif); font-size: 1.2rem; }
 .room:hover { color: #fff; }
 
