@@ -1,5 +1,7 @@
 {#- Ads & analytics. Everything here is OFF until an ID is filled in under "tracking" in src/_data/site.json. -#}
 {%- set tr = site.tracking %}
+{#- noAds: true in a page's front matter (private review page) keeps Google Ads and Meta off; GA4 pageview only. -#}
+{%- if noAds %}{% set tr = { ga4Id: site.tracking.ga4Id, googleAdsConversions: {} } %}{% endif %}
 {%- if tr.googleSiteVerification %}<meta name="google-site-verification" content="{{ tr.googleSiteVerification }}">{% endif %}
 {%- if tr.metaDomainVerification %}<meta name="facebook-domain-verification" content="{{ tr.metaDomainVerification }}">{% endif %}
 <script>

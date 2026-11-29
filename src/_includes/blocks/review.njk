@@ -1,0 +1,169 @@
+{#- REVIEW — private stakeholder feedback page: list of every page, home design options, and a FormSubmit form.
+    No tracking hooks: the form deliberately does not use the "form" class that track.js attaches to. -#}
+{%- set reviewList = collections.all | reviewPages %}
+{%- set nextUrl = "/review/?sent=1" | absoluteUrl(build.siteUrl) %}
+
+<section class="section" id="pages">
+  <div class="container">
+    <div id="review-sent" class="review-sent" role="status" tabindex="-1" hidden>
+      <strong>Thanks — got it.</strong> Leave another note anytime.
+    </div>
+    <h2>Pages to look at</h2>
+    <p class="intro">Open a page in a new tab, then come back and tap <strong>Comment on this page</strong>.</p>
+    <ul class="review-list">
+      {%- for p in reviewList %}
+      <li class="review-item">
+        <div class="review-item-main">
+          <strong>{{ p.label }}</strong>
+          <span class="review-url">{{ p.url }}</span>
+        </div>
+        <div class="review-actions">
+          <a class="btn btn-outline btn-sm" href="{{ p.url }}" target="_blank" rel="noopener">Open page<span class="sr-only"> {{ p.label }} (opens in a new tab)</span></a>
+          <a class="btn btn-primary btn-sm" href="#feedback" data-review-page="{{ p.label }}">Comment on this page<span class="sr-only">: {{ p.label }}</span></a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-wash" id="design-options">
+  <div class="container">
+    <h2>Home page design options</h2>
+    <p class="intro">Three directions for the home page, shown in the PDF sent by email. Look them over, then tell us which one you prefer, or none, in the form below.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <p class="eyebrow">Option A</p>
+        <h3>Linen &amp; Brass</h3>
+        <p>A full home page in the Linen &amp; Brass look.</p>
+        <a class="btn btn-primary btn-sm" href="#feedback" data-review-page="Home page design options" data-review-design="A">Comment on Option A</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Option B</p>
+        <h3>Evening Glow</h3>
+        <p>A dark showroom hero with the consultation form up top.</p>
+        <a class="btn btn-primary btn-sm" href="#feedback" data-review-page="Home page design options" data-review-design="B">Comment on Option B</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Option C</p>
+        <h3>Room by Room</h3>
+        <p>A light hero where visitors pick a room first.</p>
+        <a class="btn btn-primary btn-sm" href="#feedback" data-review-page="Home page design options" data-review-design="C">Comment on Option C</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="feedback">
+  <div class="container narrow">
+    <h2>Leave a note</h2>
+    <p class="intro">One note per page is perfect. You can send as many as you like.</p>
+    <form class="form review-form" id="review-form" action="https://formsubmit.co/{{ site.email }}" method="POST" enctype="multipart/form-data" data-no-track data-next-path="/review/?sent=1">
+      <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+      <label for="rv-name"><span>Your name <span aria-hidden="true">*</span></span>
+        <select id="rv-name" name="name" required>
+          <option value="Becca">Becca</option>
+          <option value="Hunter">Hunter</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <label for="rv-other" id="rv-other-wrap" hidden><span>Your name (other) <span aria-hidden="true">*</span></span>
+        <input id="rv-other" name="other_name" autocomplete="name" disabled>
+      </label>
+
+      <label for="rv-page"><span>Page <span aria-hidden="true">*</span></span>
+        <select id="rv-page" name="page" required>
+          <option value="Whole site / general">Whole site / general</option>
+          <option value="Home page design options">Home page design options</option>
+          {%- for p in reviewList %}
+          <option value="{{ p.label }}" data-url="{{ p.url }}">{{ p.label }}</option>
+          {%- endfor %}
+        </select>
+      </label>
+      <input type="hidden" name="page_url" value="">
+
+      <fieldset class="review-choice">
+        <legend>Preferred home design (optional)</legend>
+        <label class="choice"><input type="radio" name="preferred_home_design" value="A"> <span>A: Linen &amp; Brass</span></label>
+        <label class="choice"><input type="radio" name="preferred_home_design" value="B"> <span>B: Evening Glow</span></label>
+        <label class="choice"><input type="radio" name="preferred_home_design" value="C"> <span>C: Room by Room</span></label>
+        <label class="choice"><input type="radio" name="preferred_home_design" value="No preference"> <span>No preference</span></label>
+      </fieldset>
+
+      <label for="rv-like"><span>What do you like? (optional)</span>
+        <textarea id="rv-like" name="what_i_like" rows="4"></textarea>
+      </label>
+
+      <label for="rv-change"><span>What should change or be added? <span aria-hidden="true">*</span></span>
+        <textarea id="rv-change" name="what_to_change" rows="5" required></textarea>
+      </label>
+
+      <fieldset class="review-choice">
+        <legend>Priority <span aria-hidden="true">*</span></legend>
+        <label class="choice"><input type="radio" name="priority" value="Must have" required> <span>Must have</span></label>
+        <label class="choice"><input type="radio" name="priority" value="Nice to have" checked> <span>Nice to have</span></label>
+      </fieldset>
+
+      <label for="rv-file"><span>Screenshot (optional)</span>
+        <input id="rv-file" name="attachment" type="file" accept="image/*">
+        <small class="form-note">One image, 5 MB or smaller.</small>
+      </label>
+
+      <div class="form-trap" aria-hidden="true">
+        <label><span>Leave this field empty</span> <input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <input type="hidden" name="_next" value="{{ nextUrl }}">
+      <input type="hidden" name="_subject" value="Aggieland site feedback">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+
+      <button class="btn btn-primary btn-lg" type="submit">Send my note</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.getElementById("review-form");
+    if (!form) return;
+    var pageSel = document.getElementById("rv-page"), nameSel = document.getElementById("rv-name");
+    var other = document.getElementById("rv-other"), otherWrap = document.getElementById("rv-other-wrap");
+
+    function setNext() {
+      form.elements._next.value = location.origin + form.dataset.nextPath;
+    }
+    function setSubject() {
+      var label = pageSel.value;
+      form.elements._subject.value = label ? "Site feedback — " + label : "Aggieland site feedback";
+      var opt = pageSel.options[pageSel.selectedIndex];
+      form.elements.page_url.value = (opt && opt.dataset.url) ? location.origin + opt.dataset.url : "";
+    }
+    function syncOther() {
+      var on = nameSel.value === "Other";
+      otherWrap.hidden = !on; other.disabled = !on; other.required = on;
+    }
+    setNext(); setSubject(); syncOther();
+    pageSel.addEventListener("change", setSubject);
+    nameSel.addEventListener("change", syncOther);
+    form.addEventListener("submit", function () { setNext(); setSubject(); }, true);
+
+    document.querySelectorAll("[data-review-page]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        pageSel.value = a.dataset.reviewPage; setSubject();
+        if (a.dataset.reviewDesign) {
+          var r = form.querySelector('input[name="preferred_home_design"][value="' + a.dataset.reviewDesign + '"]');
+          if (r) r.checked = true;
+        }
+        setTimeout(function () { document.getElementById("rv-change").focus({ preventScroll: true }); }, 400);
+      });
+    });
+
+    if (/[?&]sent=1(&|$)/.test(location.search)) {
+      var b = document.getElementById("review-sent");
+      b.hidden = false;
+      b.scrollIntoView({ block: "center" }); b.focus({ preventScroll: true });
+      if (window.history && history.replaceState) history.replaceState(null, "", location.pathname);
+    }
+  })();
+</script>

@@ -57,7 +57,7 @@
   }, true);
 
   // Consultation form (when a form endpoint is set): pass the ad source along, block bots that fill the honeypot, and note the GA4 submit.
-  document.querySelectorAll("form.form").forEach(function (form) {
+  document.querySelectorAll("form.form:not([data-no-track])").forEach(function (form) {
     for (var k in source) {
       var i = document.createElement("input");
       i.type = "hidden"; i.name = k; i.value = source[k];
