@@ -15,6 +15,7 @@ blocks:
     text: Open any page below, then leave a note about what to keep, change, or add. Takes a minute per page.
     buttons:
       - { text: Leave a note, href: "#feedback", style: primary }
+      - { text: Pick the site colors, href: /colors/, style: outline }
 
   - type: review
 ---

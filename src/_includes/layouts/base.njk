@@ -23,6 +23,8 @@
 
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <script>window.AGL_PROD_HOSTS = ["{{ site.url | replace('https://', '') | replace('http://', '') }}", "www.{{ site.url | replace('https://', '') | replace('http://', '') }}"];</script>
+  <script src="/js/palette.js"></script>
   {%- if site.showThemePicker %}
   <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("aggieTheme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
   {%- endif %}

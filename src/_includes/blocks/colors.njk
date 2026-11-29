@@ -1,0 +1,112 @@
+{#- COLORS — private color playground: presets, pickers, live preview, readability badges, "Lock these in" form.
+    Engine is /js/palette.js (shared with every page for the optional site-wide preview); UI logic is /js/colors.js. -#}
+{%- set nextUrl = "/colors/?sent=1" | absoluteUrl(build.siteUrl) %}
+<script>window.AGL_PRESETS = {{ colorPresets | dump | safe }};</script>
+
+<section class="section" id="playground">
+  <div class="container">
+    <div id="cp-sent" class="review-sent" role="status" tabindex="-1" hidden>
+      <strong>Thanks — your colors are locked in.</strong> Here is what you sent:
+      <p id="cp-sent-name" class="form-note"></p>
+      <ul id="cp-sent-list" class="cp-sent-list"></ul>
+      <p class="form-note">You can keep adjusting and send again anytime.</p>
+    </div>
+
+    <noscript><p class="review-sent">This page needs JavaScript to show the live preview. If you can't turn it on, tell us your colors in the Site review form instead.</p></noscript>
+
+    <h2>1. Start with a palette</h2>
+    <div class="cp-presets" id="cp-presets" role="group" aria-label="Palette presets"></div>
+
+    <div class="cp-grid">
+      <div class="cp-preview-col">
+        <h2>2. See it</h2>
+        <div class="cp-preview" id="cp-preview" aria-label="Live preview of your colors">
+          <div class="cp-announce">Walk-ins welcome · Mon–Fri 9–5 · <a href="#cp-preview" data-cp-noop>979-220-7960</a></div>
+          <div class="cp-header">
+            <strong class="cp-logo">Aggieland <span>Lighting and Design</span></strong>
+            <span class="cp-nav"><a href="#cp-preview" data-cp-noop>Visit</a><a href="#cp-preview" data-cp-noop>About</a><span class="cp-btn cp-btn-accent">Shop the Catalog</span></span>
+          </div>
+          <div class="cp-hero">
+            <p class="cp-eyebrow">Lighting showroom</p>
+            <h3>You know how you want it to feel. We'll help you get there.</h3>
+            <p class="cp-soft">Most people choosing lighting have never done it before. We'll walk your house room by room.</p>
+            <p><span class="cp-btn cp-btn-primary">Book a free consultation</span> <span class="cp-btn cp-btn-accent">Shop the Catalog</span></p>
+          </div>
+          <div class="cp-band">
+            <div class="cp-card">
+              <h4>A card</h4>
+              <p>Body text on a card, with a <a href="#cp-preview" data-cp-noop>link in the accent color</a>.</p>
+              <p class="cp-soft">Soft text for small details.</p>
+            </div>
+            <p class="cp-band-text">Section band background</p>
+          </div>
+          <div class="cp-trust">✦ 75+ designer lines &nbsp; ✦ Every fixture in the house</div>
+          <div class="cp-footer">
+            <strong>Aggieland Lighting and Design</strong><br>
+            12850 Old Wellborn Rd, College Station · <a href="#cp-preview" data-cp-noop>979-220-7960</a>
+          </div>
+        </div>
+        <p class="form-note">Link and small-label colors are adjusted automatically from your accent so they stay readable.</p>
+      </div>
+
+      <div class="cp-controls-col">
+        <h2>3. Adjust any color</h2>
+        <div class="cp-fields" id="cp-fields"></div>
+        <p class="form-note">Readability badges use the standard 4.5:1 guideline. They are only a hint, so you can pick anything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-wash" id="cp-site">
+  <div class="container narrow">
+    <h2>4. Try it on the whole site</h2>
+    <label class="cp-switch" for="cp-toggle">
+      <input type="checkbox" id="cp-toggle">
+      <span>Apply to whole site while I browse</span>
+    </label>
+    <p class="form-note" id="cp-toggle-note">Only on this preview, only in this browser. Nobody else sees it. Turn it off or press Reset to go back.</p>
+    <p><button type="button" class="btn btn-outline" id="cp-reset">Reset to the default palette</button></p>
+  </div>
+</section>
+
+<section class="section" id="lock">
+  <div class="container narrow">
+    <h2>5. Lock these in</h2>
+    <p class="intro">Happy with it? Send your colors to us. Name and notes are optional.</p>
+    <form class="form" id="cp-form" action="https://formsubmit.co/{{ site.email }}" method="POST" data-no-track data-next-path="/colors/?sent=1">
+      <label for="cp-name"><span>Your name (optional)</span>
+        <input id="cp-name" name="name" autocomplete="name">
+      </label>
+      <label for="cp-notes"><span>Notes (optional)</span>
+        <textarea id="cp-notes" name="notes" rows="4"></textarea>
+      </label>
+      <div id="cp-hidden"></div>
+      <input type="hidden" name="started_from_preset" value="">
+      <div class="form-trap" aria-hidden="true">
+        <label><span>Leave this field empty</span> <input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <input type="hidden" name="_next" value="{{ nextUrl }}">
+      <input type="hidden" name="_subject" value="Site colors locked in">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="cp-actions">
+        <button class="btn btn-primary btn-lg" type="submit">Lock these in</button>
+        <button class="btn btn-outline btn-lg" type="button" id="cp-copy">Copy my colors</button>
+      </div>
+      <p class="form-note" id="cp-copy-note" role="status"></p>
+    </form>
+    <p class="form-note"><a href="/review/">Back to site review</a></p>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.getElementById("cp-form");
+    if (!form) return;
+    function setNext() { form.elements._next.value = location.origin + form.dataset.nextPath; }
+    setNext();
+    form.addEventListener("submit", setNext, true);
+  })();
+</script>
+<script src="/js/colors.js" defer></script>
