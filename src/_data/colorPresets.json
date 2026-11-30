@@ -1,0 +1,193 @@
+{
+  "_help": "Presets for the private /colors/ playground. Gold and yellow accents are intentionally left out.",
+  "default": "espresso-sage",
+  "presets": [
+    {
+      "id": "espresso-sage",
+      "name": "Espresso & Sage",
+      "colors": {
+        "brand": "#3b2a22",
+        "onBrand": "#f8efe6",
+        "accent": "#8f9d7e",
+        "onAccent": "#1f2419",
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "wash": "#faf8f3",
+        "text": "#2b201b",
+        "soft": "#5a4a42",
+        "footer": "#241812",
+        "onFooter": "#e2d8c8"
+      }
+    },
+    {
+      "id": "walnut-olive-linen",
+      "name": "Walnut, Olive & Linen",
+      "colors": {
+        "brand": "#4a3728",
+        "onBrand": "#f6f0e6",
+        "accent": "#6e7848",
+        "onAccent": "#ffffff",
+        "bg": "#fbf8f1",
+        "card": "#ffffff",
+        "wash": "#f3ede0",
+        "text": "#2e241c",
+        "soft": "#5d5046",
+        "footer": "#2f2219",
+        "onFooter": "#e6dccb"
+      }
+    },
+    {
+      "id": "forest-taupe-ivory",
+      "name": "Forest, Taupe & Ivory",
+      "colors": {
+        "brand": "#2f4a3a",
+        "onBrand": "#f7f4ea",
+        "accent": "#7d6c5c",
+        "onAccent": "#ffffff",
+        "bg": "#fffdf7",
+        "card": "#ffffff",
+        "wash": "#f6f2e7",
+        "text": "#222a24",
+        "soft": "#4f564f",
+        "footer": "#1f3027",
+        "onFooter": "#dbe3d6"
+      }
+    },
+    {
+      "id": "mocha-moss-oat",
+      "name": "Mocha, Moss & Oat",
+      "colors": {
+        "brand": "#4b3b32",
+        "onBrand": "#f5eee4",
+        "accent": "#5f7a4b",
+        "onAccent": "#ffffff",
+        "bg": "#fdfbf6",
+        "card": "#ffffff",
+        "wash": "#f3eddf",
+        "text": "#2a211b",
+        "soft": "#5a4d44",
+        "footer": "#2b211b",
+        "onFooter": "#e4d9c8"
+      }
+    },
+    {
+      "id": "chocolate-eucalyptus-cream",
+      "name": "Chocolate, Eucalyptus & Cream",
+      "colors": {
+        "brand": "#3a2a25",
+        "onBrand": "#f7efe5",
+        "accent": "#7fa08b",
+        "onAccent": "#14241b",
+        "bg": "#fffaf2",
+        "card": "#ffffff",
+        "wash": "#f4ecde",
+        "text": "#2a1f1b",
+        "soft": "#5b4a43",
+        "footer": "#231815",
+        "onFooter": "#e6d8cb"
+      }
+    },
+    {
+      "id": "pine-cocoa-parchment",
+      "name": "Pine, Cocoa & Parchment",
+      "colors": {
+        "brand": "#243d33",
+        "onBrand": "#f5f1e6",
+        "accent": "#8a6a55",
+        "onAccent": "#ffffff",
+        "bg": "#fbf8f0",
+        "card": "#ffffff",
+        "wash": "#f1ebdc",
+        "text": "#1f2b24",
+        "soft": "#4a5550",
+        "footer": "#1a2a22",
+        "onFooter": "#d6dfd0"
+      }
+    },
+    {
+      "id": "espresso-rose",
+      "name": "Espresso & Rose",
+      "colors": {
+        "brand": "#3b2a22",
+        "onBrand": "#f8efe6",
+        "accent": "#c49a90",
+        "onAccent": "#2b1a16",
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "wash": "#fbf7f4",
+        "text": "#2b201b",
+        "soft": "#5a4a42",
+        "footer": "#241812",
+        "onFooter": "#ead6cf"
+      }
+    },
+    {
+      "id": "espresso-slate",
+      "name": "Espresso & Slate Blue",
+      "colors": {
+        "brand": "#3b2a22",
+        "onBrand": "#f8efe6",
+        "accent": "#7f95a3",
+        "onAccent": "#1a232a",
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "wash": "#faf8f5",
+        "text": "#2b201b",
+        "soft": "#5a4a42",
+        "footer": "#241812",
+        "onFooter": "#dcd6cf"
+      }
+    },
+    {
+      "id": "clay",
+      "name": "Warm Clay",
+      "colors": {
+        "brand": "#3b2a22",
+        "onBrand": "#f8efe6",
+        "accent": "#c96f4a",
+        "onAccent": "#24130c",
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "wash": "#fbf6f1",
+        "text": "#2b201b",
+        "soft": "#5a4a42",
+        "footer": "#241812",
+        "onFooter": "#e2d2c4"
+      }
+    },
+    {
+      "id": "navy",
+      "name": "Navy & Copper",
+      "colors": {
+        "brand": "#1d3045",
+        "onBrand": "#f2f5f8",
+        "accent": "#c98451",
+        "onAccent": "#1a1410",
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "wash": "#f7f9fb",
+        "text": "#17222e",
+        "soft": "#46525f",
+        "footer": "#121e2b",
+        "onFooter": "#ccd6e0"
+      }
+    },
+    {
+      "id": "gallery",
+      "name": "Gallery Gray & Blue",
+      "colors": {
+        "brand": "#2b2b2b",
+        "onBrand": "#ffffff",
+        "accent": "#8fa7bd",
+        "onAccent": "#111111",
+        "bg": "#ffffff",
+        "card": "#ffffff",
+        "wash": "#fafaf9",
+        "text": "#1c1c1c",
+        "soft": "#555555",
+        "footer": "#1e1e1e",
+        "onFooter": "#cfcfcf"
+      }
+    }
+  ]
+}

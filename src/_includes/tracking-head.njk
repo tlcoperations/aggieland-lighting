@@ -1,12 +1,15 @@
 {#- Ads & analytics. Everything here is OFF until an ID is filled in under "tracking" in src/_data/site.json. -#}
 {%- set tr = site.tracking %}
+{#- noAds: true in a page's front matter (private review page) keeps Google Ads and Meta off; GA4 pageview only. -#}
+{%- if noAds %}{% set tr = { ga4Id: site.tracking.ga4Id, googleAdsConversions: {} } %}{% endif %}
 {%- if tr.googleSiteVerification %}<meta name="google-site-verification" content="{{ tr.googleSiteVerification }}">{% endif %}
 {%- if tr.metaDomainVerification %}<meta name="facebook-domain-verification" content="{{ tr.metaDomainVerification }}">{% endif %}
 <script>
   window.AGL_TRACK = {
     ga4: "{{ tr.ga4Id }}",
     ads: "{{ tr.googleAdsId }}",
-    conversions: {{ tr.googleAdsConversions | dump | safe }},
+    {#- The consult (form lead) conversion label is only handed to the page on /thanks/ (leadPage: true in front matter). -#}
+    conversions: {{ (tr.googleAdsConversions if leadPage else (tr.googleAdsConversions | omit("consult"))) | dump | safe }},
     pixel: "{{ tr.metaPixelId }}",
     shopHost: "{{ site.shopUrl | replace('https://', '') | replace('http://', '') }}"
   };

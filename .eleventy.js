@@ -67,6 +67,21 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
   eleventyConfig.addFilter("jsonString", (s) => JSON.stringify(fill(String(s || ""))));
   eleventyConfig.addFilter("hasBlock", (blocks, type) => (blocks || []).some((b) => b.type === type));
+  eleventyConfig.addFilter("omit", (obj, key) => Object.fromEntries(Object.entries(obj || {}).filter(([k]) => k !== key)));
+  // Pages for the private /review/ page: site pages in a friendly order, then guides. New pages appear automatically.
+  const reviewOrder = ["/", "/lighting-consultation/", "/shop/", "/visit/", "/about/", "/areas-we-serve/", "/lighting-store-college-station-tx/", "/lighting-store-bryan-tx/", "/blog/", "/privacy/", "/lp/showroom/"];
+  const reviewSkip = ["/thanks/", "/review/", "/404.html"];
+  eleventyConfig.addFilter("reviewPages", (all) => {
+    const items = (all || [])
+      .filter((p) => p.url && p.url.endsWith("/") && !reviewSkip.includes(p.url) && p.data.title)
+      .map((p) => {
+        const post = (p.data.tags || []).includes("post");
+        return { url: p.url, post, label: p.data.reviewLabel || (post ? p.data.title : p.data.navTitle || p.data.title) };
+      });
+    if (!items.some((i) => i.url === "/lp/showroom/")) items.push({ url: "/lp/showroom/", post: false, label: "Ad landing page (for Google and Meta ads)" });
+    const rank = (i) => (reviewOrder.includes(i.url) ? reviewOrder.indexOf(i.url) : i.post ? 1000 : 500);
+    return items.sort((a, b) => rank(a) - rank(b) || a.label.localeCompare(b.label));
+  });
   eleventyConfig.addFilter("limit", (arr, n) => (n ? (arr || []).slice(0, n) : arr || []));
 
   return {
